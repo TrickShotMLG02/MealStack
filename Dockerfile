@@ -48,5 +48,5 @@ RUN SECRET_KEY=build-time-only uv run python manage.py compilemessages --ignore 
 EXPOSE 8000
 
 # Default command is to run Django, but can override
-ENTRYPOINT ["uv", "run", "python", "manage.py"]
+ENTRYPOINT ["/bin/sh", "/app/docker-entrypoint.sh"]
 CMD ["runserver", "0.0.0.0:8000"]

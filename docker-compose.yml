@@ -43,11 +43,6 @@ services:
       - "8000:8000"
     volumes:
       - mealstack-media:/app/media
-    entrypoint:
-      - /bin/sh
-      - -c
-      - uv run python manage.py migrate --noinput && exec uv run python manage.py runserver 0.0.0.0:8000
-
 volumes:
   mealstack-db:
   mealstack-media:
