@@ -14,6 +14,17 @@ METADATA_KEYS = {
     "xmp",
     "XML:com.adobe.xmp",
     "photoshop",
+    "comment",
+    "description",
+    "artist",
+    "author",
+    "copyright",
+    "creation_time",
+    "software",
+    "make",
+    "model",
+    "location",
+    "gps",
 }
 
 
@@ -48,7 +59,17 @@ def image_has_metadata(image: Image.Image) -> bool:
     if image.getexif():
         return True
 
-    return any(key in image.info for key in METADATA_KEYS)
+    # Pillow exposes format-specific metadata in ``info`` (including PNG
+    # text chunks and JPEG comments). Match case-insensitively and recognize
+    # common XMP/IPTC/GPS variants in addition to the canonical keys above.
+    for key in image.info:
+        normalized = str(key).lower().replace("-", "_")
+        if (
+            normalized in METADATA_KEYS
+            or any(token in normalized for token in ("exif", "xmp", "iptc", "gps", "location", "comment"))
+        ):
+            return True
+    return False
 
 
 def strip_image_metadata(file_obj, filename: str) -> ImageMetadataStripResult:
