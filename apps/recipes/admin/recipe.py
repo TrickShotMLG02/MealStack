@@ -101,7 +101,6 @@ class RecipeImageInline(SortableInlineMixin, NestedTabularInline):
     extra = 0
     ordering = ["ordering", "id"]
     readonly_fields = ("preview",)
-    classes = ("collapse",)
 
     fields = ("preview", "image", "caption", "is_primary", "ordering")
     sortable_field_name = 'ordering'
