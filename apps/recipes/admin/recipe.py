@@ -99,6 +99,7 @@ class RecipeNotesInline(SortableInlineMixin, NestedTabularInline):
 class RecipeImageInline(SortableInlineMixin, NestedTabularInline):
     model = RecipeImage
     extra = 0
+    ordering = ["ordering", "id"]
     readonly_fields = ("preview",)
     classes = ("collapse",)
 
