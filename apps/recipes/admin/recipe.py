@@ -33,7 +33,7 @@ class SortableInlineMixin:
 class RecipeIngredientInline(SortableInlineMixin, NestedTabularInline):
     model = RecipeIngredient
     fk_name = 'group'
-    extra = 1
+    extra = 0
     autocomplete_fields = ['ingredient', 'unit']
     fields = ['ingredient', 'quantity', 'unit', 'order']
     ordering = ['order']
@@ -42,14 +42,14 @@ class RecipeIngredientInline(SortableInlineMixin, NestedTabularInline):
 class RecipeIngredientGroupInline(SortableInlineMixin, NestedStackedInline):
     model = RecipeIngredientGroup
     inlines = [RecipeIngredientInline]
-    extra = 1
+    extra = 0
     fields = ['name', 'order']
     ordering = ['order']
     sortable_field_name = 'order'
 
 class RecipeStepInline(SortableInlineMixin, NestedTabularInline):
     model = RecipeStep
-    extra = 1
+    extra = 0
     fields = ['order', 'description']
     ordering = ['order']
     sortable_field_name = 'order'
@@ -57,7 +57,7 @@ class RecipeStepInline(SortableInlineMixin, NestedTabularInline):
 class RecipeStepGroupInline(SortableInlineMixin, NestedStackedInline):
     model = RecipeStepGroup
     inlines = [RecipeStepInline]
-    extra = 1
+    extra = 0
     fields = ['name', 'order']
     ordering = ['order']
     sortable_field_name = 'order'
